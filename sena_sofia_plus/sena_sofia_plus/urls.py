@@ -16,9 +16,14 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from usuarios.views import dashboard
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('usuarios/', include('usuarios.urls')),
     path('', include('aprendices.urls')),   
+
+#Ruta raiz para el proyecto: Crga templates/dashboard.html
+
+    path("", dashboard, name="dashboard"),
 ]
